@@ -64,6 +64,8 @@ class ProfileUpdate(BaseModel):
     name: Optional[str] = None
     bio: Optional[str] = None
     picture: Optional[str] = None
+    header_image: Optional[str] = None
+    social_links: Optional[Dict[str, str]] = None
 
 class Block(BaseModel):
     model_config = ConfigDict(extra="ignore")
