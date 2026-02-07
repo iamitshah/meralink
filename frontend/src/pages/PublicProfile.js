@@ -38,6 +38,30 @@ export default function PublicProfile() {
     }
   };
 
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    const shareText = `Check out ${profile?.name}'s profile on MeraLink!`;
+    
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${profile?.name} | MeraLink`,
+          text: shareText,
+          url: shareUrl
+        });
+      } catch (error) {
+        console.log('Share cancelled');
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        alert('Profile link copied to clipboard!');
+      } catch (error) {
+        alert(`Share this profile: ${shareUrl}`);
+      }
+    }
+  };
+
   const getButtonStyle = () => {
     const borderRadius =
       profile?.theme?.button_style === 'rounded'
