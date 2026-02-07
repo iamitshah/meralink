@@ -153,12 +153,7 @@ export default function PublicProfile() {
         {/* Action Buttons - Top Right */}
         <div className="absolute top-4 right-4 flex gap-2">
           <button 
-            className="w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:bg-white transition-colors"
-            title="Add contact"
-          >
-            <UserPlus className="w-5 h-5 text-gray-700" />
-          </button>
-          <button 
+            onClick={handleShare}
             className="w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:bg-white transition-colors"
             title="Share profile"
           >
