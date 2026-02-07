@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: meralink-mongodb-dev
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: meralink_dev
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_dev_data:/data/db
+    networks:
+      - meralink-dev-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: meralink-backend-dev
+    restart: unless-stopped
+    environment:
+      MONGO_URL: mongodb://admin:admin123@mongodb:27017
+      DB_NAME: meralink_dev
+      JWT_SECRET: dev-secret-key-not-for-production
+      CORS_ORIGINS: "*"
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - ./backend:/app
+      - /app/__pycache__
+    ports:
+      - "8001:8001"
+    depends_on:
+      - mongodb
+    networks:
+      - meralink-dev-network
+    command: uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: meralink-frontend-dev
+    restart: unless-stopped
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8001
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - meralink-dev-network
+    stdin_open: true
+    tty: true
+
+networks:
+  meralink-dev-network:
+    driver: bridge
+
+volumes:
+  mongodb_dev_data:
+    driver: local
