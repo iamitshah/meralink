@@ -24,7 +24,17 @@ export default function Settings() {
   const [profileData, setProfileData] = useState({
     name: '',
     bio: '',
-    picture: ''
+    picture: '',
+    header_image: '',
+    social_links: {
+      website: '',
+      instagram: '',
+      twitter: '',
+      linkedin: '',
+      youtube: '',
+      tiktok: '',
+      email: ''
+    }
   });
   const [loading, setLoading] = useState(true);
 
