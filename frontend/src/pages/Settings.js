@@ -234,12 +234,101 @@ export default function Settings() {
               />
             </div>
 
+            <div className="space-y-2">
+              <Label htmlFor="header_image">Header Background Image URL</Label>
+              <Input
+                id="header_image"
+                placeholder="https://example.com/header.jpg"
+                value={profileData.header_image}
+                onChange={(e) => setProfileData({ ...profileData, header_image: e.target.value })}
+              />
+            </div>
+
             <Button
               data-testid="update-profile-btn"
               onClick={handleUpdateProfile}
               className="w-full"
             >
               Update Profile
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Social Links</CardTitle>
+            <CardDescription>Add your social media profiles</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label>🌐 Website URL</Label>
+              <Input
+                placeholder="https://yourwebsite.com"
+                value={profileData.social_links.website}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, website: e.target.value }})}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>📷 Instagram URL</Label>
+              <Input
+                placeholder="https://instagram.com/yourusername"
+                value={profileData.social_links.instagram}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, instagram: e.target.value }})}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>✖️ Twitter/X URL</Label>
+              <Input
+                placeholder="https://twitter.com/yourusername"
+                value={profileData.social_links.twitter}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, twitter: e.target.value }})}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>💼 LinkedIn URL</Label>
+              <Input
+                placeholder="https://linkedin.com/in/yourusername"
+                value={profileData.social_links.linkedin}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, linkedin: e.target.value }})}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>🎥 YouTube URL</Label>
+              <Input
+                placeholder="https://youtube.com/@yourusername"
+                value={profileData.social_links.youtube}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, youtube: e.target.value }})}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>🎵 TikTok URL</Label>
+              <Input
+                placeholder="https://tiktok.com/@yourusername"
+                value={profileData.social_links.tiktok}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, tiktok: e.target.value }})}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>📧 Email</Label>
+              <Input
+                type="email"
+                placeholder="your@email.com"
+                value={profileData.social_links.email}
+                onChange={(e) => setProfileData({ ...profileData, social_links: { ...profileData.social_links, email: e.target.value }})}
+              />
+            </div>
+
+            <Button
+              onClick={handleUpdateProfile}
+              className="w-full"
+            >
+              Save Social Links
             </Button>
           </CardContent>
         </Card>
