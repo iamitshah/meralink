@@ -138,7 +138,14 @@ export default function PublicProfile() {
             animate={{ scale: 1 }}
             transition={{ duration: 0.5, type: "spring" }}
           >
-            <Avatar className="w-32 h-32 border-4 border-white shadow-2xl">
+            <Avatar 
+              className="w-32 h-32 border-white"
+              style={{
+                borderWidth: `${profile?.theme?.profile_border || 4}px`,
+                boxShadow: `0 ${profile?.theme?.profile_shadow || 20}px ${(profile?.theme?.profile_shadow || 20) * 1.5}px rgba(0,0,0,0.2)`,
+                borderColor: profile?.theme?.profile_border_color || '#FFFFFF'
+              }}
+            >
               <AvatarImage src={profile?.picture} alt={profile?.name} />
               <AvatarFallback 
                 className="text-4xl font-bold"
