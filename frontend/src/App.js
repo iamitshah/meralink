@@ -6,6 +6,8 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import AuthCallback from './pages/AuthCallback';
 import Editor from './pages/Editor';
+import Dashboard from './pages/Dashboard';
+import Analytics from './pages/Analytics';
 import Settings from './pages/Settings';
 import PublicProfile from './pages/PublicProfile';
 import ProtectedRoute from './components/ProtectedRoute';
