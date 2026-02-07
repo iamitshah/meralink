@@ -14,7 +14,7 @@ class MeraLinkAPITest:
         self.base_url = "https://liinks-launch.preview.emergentagent.com/api"
         self.session = requests.Session()
         self.session_token = None
-        self.test_user_email = f"test_{uuid.uuid4().hex[:8]}@meralink.test"
+        self.test_user_email = f"test_{uuid.uuid4().hex[:8]}@gmail.com"
         self.test_user_password = "TestPassword123!"
         self.test_user_name = "Test User"
         self.test_username = f"testuser_{uuid.uuid4().hex[:6]}"
