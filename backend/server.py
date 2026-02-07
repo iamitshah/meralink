@@ -117,6 +117,15 @@ class FolderUpdate(BaseModel):
     name: Optional[str] = None
     is_open: Optional[bool] = None
 
+class SocialLinks(BaseModel):
+    website: Optional[str] = None
+    instagram: Optional[str] = None
+    twitter: Optional[str] = None
+    linkedin: Optional[str] = None
+    youtube: Optional[str] = None
+    tiktok: Optional[str] = None
+    email: Optional[str] = None
+
 class Theme(BaseModel):
     model_config = ConfigDict(extra="ignore")
     theme_id: str
