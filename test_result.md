@@ -329,7 +329,17 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Landing Page and Username Claim"
+    - "User Registration Flow"
+    - "Dashboard/Editor Access"
+    - "Username Claiming"
+    - "Profile Management"
+    - "Block Creation & Management"
+    - "Theme Customization"
+    - "Mobile Preview"
+    - "Public Profile View"
+    - "Logout & Login"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
