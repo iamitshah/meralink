@@ -138,6 +138,15 @@ class Theme(BaseModel):
     button_style: str = "rounded"
     background_type: str = "solid"
     background_value: Optional[str] = None
+    background_image: Optional[str] = None
+    header_image: Optional[str] = None
+    profile_shadow: int = 20
+    profile_border: int = 4
+    profile_border_color: str = "#4F46E5"
+    card_shadow: bool = True
+    card_corner: int = 12
+    social_icon_size: int = 40
+    collapse_bio: bool = False
     updated_at: datetime
 
 class ThemeUpdate(BaseModel):
@@ -149,6 +158,15 @@ class ThemeUpdate(BaseModel):
     button_style: Optional[str] = None
     background_type: Optional[str] = None
     background_value: Optional[str] = None
+    background_image: Optional[str] = None
+    header_image: Optional[str] = None
+    profile_shadow: Optional[int] = None
+    profile_border: Optional[int] = None
+    profile_border_color: Optional[str] = None
+    card_shadow: Optional[bool] = None
+    card_corner: Optional[int] = None
+    social_icon_size: Optional[int] = None
+    collapse_bio: Optional[bool] = None
 
 class AnalyticsEvent(BaseModel):
     model_config = ConfigDict(extra="ignore")
