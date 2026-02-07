@@ -184,9 +184,19 @@ export default function PublicProfile() {
           
           {profile?.bio && (
             <p className="text-lg opacity-90 max-w-lg mx-auto flex items-center justify-center gap-2" data-testid="profile-bio">
-              <span>🌸</span>
-              {profile.bio}
-              <span>🌸</span>
+              {profile.bio.length > 150 && profile?.theme?.collapse_bio ? (
+                <>
+                  <span>🌸</span>
+                  {profile.bio.substring(0, 150)}...
+                  <span>🌸</span>
+                </>
+              ) : (
+                <>
+                  <span>🌸</span>
+                  {profile.bio}
+                  <span>🌸</span>
+                </>
+              )}
             </p>
           )}
 
@@ -194,8 +204,17 @@ export default function PublicProfile() {
           {profile?.social_links && Object.keys(profile.social_links).length > 0 && (
             <div className="flex justify-center gap-3 mt-6">
               {profile.social_links.website && (
-                <a href={profile.social_links.website} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                <a 
+                  href={profile.social_links.website} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                  style={{
+                    width: `${profile?.theme?.social_icon_size || 40}px`,
+                    height: `${profile?.theme?.social_icon_size || 40}px`
+                  }}
+                >
+                  <svg className="w-1/2 h-1/2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
                 </a>
               )}
               {profile.social_links.instagram && (
