@@ -56,7 +56,17 @@ export default function Settings() {
       setProfileData({
         name: response.data.name || '',
         bio: response.data.bio || '',
-        picture: response.data.picture || ''
+        picture: response.data.picture || '',
+        header_image: response.data.header_image || '',
+        social_links: response.data.social_links || {
+          website: '',
+          instagram: '',
+          twitter: '',
+          linkedin: '',
+          youtube: '',
+          tiktok: '',
+          email: ''
+        }
       });
     } catch (error) {
       console.error('Failed to fetch user:', error);
