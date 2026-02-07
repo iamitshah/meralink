@@ -166,6 +166,27 @@ export default function StylePanelEnhanced({ theme, onThemeUpdate }) {
                 colorKey="profile_border_color"
                 testId="profile-border-color-picker"
               />
+
+              <div className="space-y-2">
+                <Label className="text-xs font-semibold text-slate-600">Social Icon Size</Label>
+                <Slider
+                  value={[tempTheme.social_icon_size || 40]}
+                  onValueChange={([value]) => handleChange('social_icon_size', value)}
+                  max={60}
+                  min={30}
+                  step={2}
+                  className="w-full"
+                />
+                <span className="text-xs text-slate-500">{tempTheme.social_icon_size || 40}px</span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <Label className="text-xs font-semibold text-slate-600">Collapse Long Bio</Label>
+                <Switch
+                  checked={tempTheme.collapse_bio || false}
+                  onCheckedChange={(checked) => handleChange('collapse_bio', checked)}
+                />
+              </div>
             </AccordionContent>
           </AccordionItem>
 
