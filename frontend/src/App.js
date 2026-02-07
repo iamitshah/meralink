@@ -27,7 +27,8 @@ function AppRouter() {
       <Route path="/signup" element={<Signup />} />
       
       <Route path="/editor" element={<ProtectedRoute><Editor /></ProtectedRoute>} />
-      <Route path="/dashboard" element={<ProtectedRoute><Editor /></ProtectedRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
       
       <Route path="/:username" element={<PublicProfile />} />
