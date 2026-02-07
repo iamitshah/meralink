@@ -347,3 +347,5 @@ test_plan:
 agent_communication:
     - agent: "testing"
       message: "Comprehensive backend API testing completed successfully. All critical functionality working correctly including authentication, CRUD operations, data validation, and edge cases. Minor observation: HTTP method routing returns 404 instead of 405 for wrong methods, but this doesn't affect functionality. No critical issues found."
+    - agent: "testing"
+      message: "Starting frontend testing for MeraLink application. Will test all components according to the test scenarios including landing page, registration flow, editor functionality, username claiming, profile management, block management, theme customization, mobile preview, public profile view, and login/logout."
